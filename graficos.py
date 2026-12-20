@@ -9,7 +9,6 @@ import numpy as np
 
 
 def histogramas(df, columnas, carpeta):
-    """Un histograma por cada columna, todos en una misma imagen."""
     n = len(columnas)
     fig, ejes = plt.subplots(1, n, figsize=(4 * n, 4))
     if n == 1:
@@ -25,7 +24,6 @@ def histogramas(df, columnas, carpeta):
 
 
 def diagramas_caja(df, columnas, carpeta):
-    """Un diagrama de caja por cada columna, todos en una misma imagen."""
     n = len(columnas)
     fig, ejes = plt.subplots(1, n, figsize=(4 * n, 4))
     if n == 1:
@@ -41,7 +39,6 @@ def diagramas_caja(df, columnas, carpeta):
 
 
 def correlaciones(df, columnas, carpeta):
-    """Calcula las correlaciones, muestra las más fuertes y guarda el mapa de calor."""
     matriz = df[columnas].corr()
 
     # Lista de tuplas (valor_absoluto, columna1, columna2, valor)
