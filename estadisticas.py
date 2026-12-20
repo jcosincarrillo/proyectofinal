@@ -1,11 +1,10 @@
-# Tarea 3: estadísticas básicas hechas a mano (sin usar mean, median ni std)
+# Tarea 3: estadísticas
 
 import numpy as np
 import pandas as pd
 
 
 def quitar_nan(lista):
-    """Devuelve una lista nueva sin los valores NaN."""
     resultado = []
     for valor in lista:
         if not pd.isna(valor):
@@ -36,7 +35,6 @@ def calcular_mediana(lista):
 
 
 def calcular_desviacion(lista):
-    """Desviación típica muestral (dividiendo entre n - 1, como hace pandas)."""
     lista = quitar_nan(lista)
     n = len(lista)
     if n < 2:
@@ -49,7 +47,6 @@ def calcular_desviacion(lista):
 
 
 def contar_valores(lista):
-    """Devuelve un diccionario {valor: veces que aparece}."""
     conteo = {}
     for valor in quitar_nan(lista):
         if valor in conteo:
@@ -72,7 +69,6 @@ def calcular_moda(lista):
 
 
 def calcular_resumen(df, columnas):
-    """Devuelve un diccionario {columna: (media, mediana, desviación)}."""
     resumen = {}
     for col in columnas:
         lista = df[col].tolist()
@@ -89,7 +85,6 @@ def mostrar_resumen(resumen):
 
 
 def guardar_resumen(resumen, ruta):
-    """Guarda el resumen en un fichero de texto."""
     fichero = open(ruta, "w", encoding="utf-8")
     fichero.write("columna;media;mediana;desviacion\n")
     for col in resumen:
