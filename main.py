@@ -1,8 +1,4 @@
-# Punto de arranque del proyecto: estadísticas de jugadores de LaLiga 2018/19
-#
-# Uso:
-#   python main.py                       (usa data/laliga_player_stats_spanish.csv)
-#   python main.py ruta/al/fichero.csv   (usa otro CSV)
+
 
 import os
 import sys
