@@ -39,7 +39,6 @@ def renombrar_columnas(df):
 
 
 def convertir_tipos(df):
-    """Intenta convertir a número las columnas de texto que en realidad son números."""
     numericas = columnas_numericas(df)
     for col in df.columns:
         if col not in numericas:
@@ -70,7 +69,6 @@ def imputar_nan(df):
 
 
 def imputar_atipicos(df):
-    """Valores a más de 2 desviaciones típicas de la media -> media."""
     total = 0
     for col in columnas_numericas(df):
         lista = df[col].tolist()
@@ -104,7 +102,6 @@ def imputar_atipicos(df):
 
 
 def imputar_valores(df):
-    """Si hay NaN se imputan; si no hay ninguno, se imputan los valores atípicos."""
     total_nan = df.isna().sum().sum()
     if total_nan > 0:
         print("  Hay " + str(total_nan) + " valores NaN.")
