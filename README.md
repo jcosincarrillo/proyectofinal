@@ -4,8 +4,8 @@ Trabajo final de Programación en Python.
 
 ## Miembros del grupo
 
-- _Nombre y apellidos del miembro 1_
-- _Nombre y apellidos del miembro 2_
+- Jorge Cosín
+- Jose María Castán
 
 ## Dataset
 
