@@ -7,7 +7,6 @@ from excepciones import DatasetInvalidoError
 
 
 def cargar_dataset(ruta):
-    """Lee el CSV con pandas. Si falla por la codificación, prueba con latin-1."""
     try:
         df = pd.read_csv(ruta)
     except UnicodeDecodeError:
@@ -20,7 +19,6 @@ def cargar_dataset(ruta):
 
 
 def validar_dimensiones(df):
-    """El enunciado pide al menos 100 filas y 8 columnas."""
     filas = df.shape[0]
     columnas = df.shape[1]
     if filas < 100 or columnas < 8:
@@ -31,7 +29,6 @@ def validar_dimensiones(df):
 
 
 def explorar(df):
-    """Muestra primeras y últimas filas, dimensiones y tipos de datos."""
     pd.set_option("display.max_columns", None)
     pd.set_option("display.width", 200)
 
